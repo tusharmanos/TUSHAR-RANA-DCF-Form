@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banglarshiksha Student's DCF (Form - S)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f4f6f9;
+      color: #111;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #222;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .header h1 { margin: 0; font-size: 20px; }
+    .header p { margin: 4px 0 0; font-size: 13px; color: #444; }
+    .photo-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .school-fields { flex: 1; min-width: 260px; }
+    .photo-box {
+      width: 130px;
+      height: 155px;
+      border: 1px dashed #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      overflow: hidden;
+      background: #fafafa;
+      flex-direction: column;
+      padding: 4px;
+    }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    fieldset {
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+    }
+    legend {
+      font-weight: bold;
+      font-size: 14px;
+      padding: 0 6px;
+      color: #0b4f6c;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 12px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 12px;
+      font-weight: bold;
+      gap: 4px;
+    }
+    input, select, textarea {
+      padding: 6px 8px;
+      font-size: 13px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      text-transform: uppercase;
+      width: 100%;
+    }
+    input[type="email"] { text-transform: none; }
+    input[type="file"] { padding: 3px; font-size: 11px; text-transform: none; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-print { background: #0b4f6c; color: #fff; }
+    .btn-reset { background: #e0e0e0; color: #111; }
+    .sign-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .sign-line {
+      border-top: 1px solid #333;
+      padding-top: 6px;
+      margin-top: 32px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; padding: 8px; max-width: 100%; }
+      .no-print { display: none !important; }
+      fieldset { break-inside: avoid; border: 1px solid #444; }
+      input, select, textarea { border: 1px solid #666; padding: 4px 6px; font-size: 11px; }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Student's DCF (FORM - S)</h1>
+      <p>School Education Department, Govt. of West Bengal | www.banglarshiksha.gov.in</p>
+      <p class="no-print" style="color:#0b4f6c; font-weight:bold;">BLOCK LETTERS-এ তথ্য পূরণ করুন এবং শেষে Print / Save as PDF বাটনে ক্লিক করুন।</p>
+    </div>
+
+    <form id="dcfForm">
+      <div class="photo-row">
+        <div class="school-fields grid">
+          <label>Name of the School <input name="school_name" /></label>
+          <label>U-DISE Code <input name="udise_code" maxlength="11" /></label>
+          <label>Student Code <input name="student_code" /></label>
+        </div>
+        <div>
+          <div class="photo-box">
+            <span id="photoText">Affix Passport<br/>Size Photo</span>
+            <img id="photoPreview" alt="Student Photo" />
+          </div>
+          <input class="no-print" type="file" id="photoInput" accept="image/*" style="width:130px; margin-top:4px;" />
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>A. Basic Information</legend>
+        <div class="grid">
+          <label>1. First Name * <input name="first_name" required /></label>
+          <label>Middle Name <input name="middle_name" /></label>
+          <label>Last Name <input name="last_name" /></label>
+          <label>2. DOB * <input type="date" name="dob" required /></label>
+          <label>3. Birth Regn. No <input name="birth_reg_no" /></label>
+          <label>4. Gender *
+            <select name="gender" required>
+              <option value="">SELECT</option>
+              <option>MALE</option><option>FEMALE</option><option>TRANSGENDER</option>
+            </select>
+          </label>
+          <label>5. Social Category *
+            <select name="social_category" required>
+              <option value="">SELECT</option>
+              <option>GENERAL</option><option>SC</option><option>ST</option>
+              <option>OBC</option><option>ORC</option><option>OTHERS</option>
+              <option>OBC-A</option><option>OBC-B</option>
+            </select>
+          </label>
+          <label>6. Religion
+            <select name="religion">
+              <option value="">SELECT</option>
+              <option>HINDU</option><option>MUSLIM</option><option>CHRISTIAN</option>
+              <option>SIKH</option><option>BUDDHIST</option><option>PARSI</option>
+              <option>JAIN</option><option>OTHERS</option>
+            </select>
+          </label>
+          <label>7. Mother Tongue *
+            <select name="mother_tongue" required>
+              <option value="">SELECT</option>
+              <option>BENGALI</option><option>HINDI</option><option>NEPALI</option>
+              <option>ORIYA</option><option>TELUGU</option><option>URDU</option>
+              <option>ENGLISH</option><option>SANTHALI</option><option>OTHER LANGUAGES</option>
+            </select>
+          </label>
+          <label>8. Nationality *
+            <select name="nationality" required>
+              <option value="">SELECT</option>
+              <option selected>INDIAN</option><option>OTHERS</option>
+            </select>
+          </label>
+          <label>9. Aadhaar No. <input name="aadhaar" maxlength="12" placeholder="12 DIGITS" /></label>
+          <label>10. Blood Group
+            <select name="blood_group">
+              <option value="">SELECT</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+            </select>
+          </label>
+          <label>11. Health ID <input name="health_id" /></label>
+          <label>12. Identification Mark <input name="id_mark" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>B. Educational Information</legend>
+        <div class="grid">
+          <label>1. Academic Year * <input name="academic_year" placeholder="2026-27" required /></label>
+          <label>2. Admission No * <input name="admission_no" required /></label>
+          <label>3. Admission Date * <input type="date" name="admission_date" required /></label>
+          <label>4. Present Class *
+            <select name="present_class" required>
+              <option value="">SELECT</option>
+              <option>PRE PRIMARY</option><option>CLASS I</option><option>CLASS II</option>
+              <option>CLASS III</option><option>CLASS IV</option><option>CLASS V</option>
+              <option>CLASS VI</option><option>CLASS VII</option><option>CLASS VIII</option>
+              <option>CLASS IX</option><option>CLASS X</option><option>CLASS XI</option><option>CLASS XII</option>
+            </select>
+          </label>
+          <label>5. Present Section *
+            <select name="present_section" required>
+              <option value="">SELECT</option>
+              <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+              <option>F</option><option>G</option><option>H</option><option>I</option><option>J</option>
+              <option>NOT APPLICABLE(NA)</option>
+            </select>
+          </label>
+          <label>6. Present Roll No * <input name="present_roll" required /></label>
+          <label>7. Present Stream
+            <select name="present_stream">
+              <option value="">SELECT</option>
+              <option>ARTS</option><option>SCIENCE</option><option>COMMERCE</option>
+              <option>VOCATIONAL</option><option>OTHER STREAMS</option>
+            </select>
+          </label>
+          <label>8. Previous Class *
+            <select name="previous_class" required>
+              <option value="">SELECT</option>
+              <option>NOT APPLICABLE</option><option>PRE PRIMARY</option><option>CLASS I</option>
+              <option>CLASS II</option><option>CLASS III</option><option>CLASS IV</option>
+              <option>CLASS V</option><option>CLASS VI</option><option>CLASS VII</option>
+              <option>CLASS VIII</option><option>CLASS IX</option><option>CLASS X</option><option>CLASS XI</option>
+            </select>
+          </label>
+          <label>9. Previous Section *
+            <select name="previous_section" required>
+              <option value="">SELECT</option>
+              <option>NOT APPLICABLE</option><option>A</option><option>B</option><option>C</option>
+              <option>D</option><option>E</option><option>F</option><option>G</option>
+              <option>H</option><option>I</option><option>J</option>
+            </select>
+          </label>
+          <label>10. Previous Roll No <input name="previous_roll" /></label>
+          <label>11. Previous Stream
+            <select name="previous_stream">
+              <option value="">SELECT</option>
+              <option>NOT APPLICABLE</option><option>ARTS</option><option>SCIENCE</option>
+              <option>COMMERCE</option><option>VOCATIONAL</option><option>OTHER STREAMS</option>
+            </select>
+          </label>
+          <label>12. Medium *
+            <select name="medium" required>
+              <option value="">SELECT</option>
+              <option>BENGALI</option><option>HINDI</option><option>NEPALI</option>
+              <option>ORIYA</option><option>TELUGU</option><option>URDU</option>
+              <option>ENGLISH</option><option>SANTHALI</option><option>OTHER LANGUAGES</option>
+            </select>
+          </label>
+          <label>13. If Class I, Prev Year Status <input name="class1_prev_status" /></label>
+          <label>14. No. of days attended <input type="number" name="attendance_days" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>C. Contact Information</legend>
+        <div class="grid">
+          <label>1. Address <input name="c_address" /></label>
+          <label>2. Habitation or Locality * <input name="c_locality" required /></label>
+          <label>3. District * <input name="c_district" required /></label>
+          <label>4. Block/Municipality * <input name="c_block" required /></label>
+          <label>5. Panchayat <input name="c_panchayat" /></label>
+          <label>6. Post Office * <input name="c_po" required /></label>
+          <label>7. Police Station * <input name="c_ps" required /></label>
+          <label>8. Pin Code * <input name="c_pin" maxlength="6" required /></label>
+          <label>9. Contact No. (+91) <input name="c_phone" maxlength="10" /></label>
+          <label>10. Email <input type="email" name="c_email" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>D. Guardian's Details</legend>
+        <div class="grid">
+          <label>1. Father's Name <input name="father_name" /></label>
+          <label>2. Mother's Name <input name="mother_name" /></label>
+          <label>3. Guardian's Name * <input name="guardian_name" required /></label>
+          <label>4. Relationship (with Guardian) *
+            <select name="guardian_rel" required>
+              <option value="">SELECT</option>
+              <option>FATHER</option><option>MOTHER</option><option>OTHER</option>
+            </select>
+          </label>
+          <label>5. Annual Family Income
+            <select name="family_income">
+              <option value="">SELECT</option>
+              <option>0-50,000</option><option>50,001-1,20,000</option>
+              <option>1,20,001-2,50,000</option><option>2,50,001-5,00,000</option>
+              <option>Above 5,00,000</option>
+            </select>
+          </label>
+          <label>6. Guardian's Qualification
+            <select name="guardian_qual">
+              <option value="">SELECT</option>
+              <option>GRADUATE</option><option>BELOW GRADUATE</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>E. Guardian's Contact Information</legend>
+        <div class="grid">
+          <label>1. Address <input name="g_address" /></label>
+          <label>2. Habitation or Locality * <input name="g_locality" required /></label>
+          <label>3. District * <input name="g_district" required /></label>
+          <label>4. Block/Municipality * <input name="g_block" required /></label>
+          <label>5. Panchayat <input name="g_panchayat" /></label>
+          <label>6. Post Office * <input name="g_po" required /></label>
+          <label>7. Police Station * <input name="g_ps" required /></label>
+          <label>8. Pin Code * <input name="g_pin" maxlength="6" required /></label>
+          <label>9. Contact No. * (+91) <input name="g_phone" maxlength="10" required /></label>
+          <label>10. Email <input type="email" name="g_email" /></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>F. Other Information &amp; G. Facilities</legend>
+        <div class="grid">
+          <label>F1. BPL Status
+            <select name="bpl_status"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>F2. BPL No. <input name="bpl_no" /></label>
+          <label>F3. Children with Special Need
+            <select name="cwsn"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>F4. Type of Disability
+            <select name="disability_type">
+              <option>NOT APPLICABLE</option><option>BLINDNESS</option><option>LOW-VISION</option>
+              <option>HEARING IMPAIRMENT (DEAF AND HARD OF HEARING)</option>
+              <option>SPEECH AND LANGUAGE DISABILITY</option><option>LOCOMOTOR DISABILITY</option>
+              <option>MENTAL ILLNESS</option><option>SPECIFIC LEARNING DISABILITIES</option>
+              <option>CEREBRAL PALSY</option><option>AUTISM SPECTRUM DISORDER</option>
+              <option>MULTIPLE DISABILITIES INCLUDING DEAF BLINDNESS</option>
+              <option>LEPROSY CURED PERSONS</option><option>DWARFISM</option>
+              <option>INTELLECTUAL DISABILITY</option><option>MUSCULAR DYSTROPHY</option>
+              <option>CHRONIC NEUROLOGICAL CONDITIONS</option><option>MULTIPLE SCLEROSIS</option>
+              <option>THALASSEMIA</option><option>HEMOPHILIA</option><option>SICKLE CELL DISEASE</option>
+              <option>PARKINSONS DISEASE</option><option>ACID ATTACK VICTIM</option>
+            </select>
+          </label>
+          <label>G1. Disadvantaged Group
+            <select name="disadvantaged"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G2. Free Edu. as per RTE Act
+            <select name="rte_free_edu"><option>NA</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G3. Homeless Status
+            <select name="homeless">
+              <option>NA</option>
+              <option>HOMELESS AND STAYING ON STREETS WITH PARENT/GUARDIAN</option>
+              <option>HOMELESS AND STAYING ON STREETS WITHOUT ADULT PROTECTION</option>
+            </select>
+          </label>
+          <label>G4. Uniform Sets Received
+            <select name="uniform_sets">
+              <option value="">SELECT</option><option>NONE</option><option>ONE SET</option>
+              <option>TWO SET</option><option>PARTIAL</option>
+            </select>
+          </label>
+          <label>G5. Complete Set of Free Books
+            <select name="free_books"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G6. Free Transport Facilities
+            <select name="free_transport"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G7. Free Escort Facility
+            <select name="free_escort"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G8. Free Hostel Facility
+            <select name="free_hostel"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G9. Hostel Type
+            <select name="hostel_type"><option>NOT APPLICABLE</option><option>BOYS</option><option>GIRLS</option><option>BOYS AND GIRLS</option></select>
+          </label>
+          <label>G10. Hostel Schemes
+            <select name="hostel_scheme"><option>NOT APPLICABLE</option><option>KGBV-IV(RMSA)</option><option>BRGF</option><option>KGBV</option><option>MODEL</option></select>
+          </label>
+          <label>G11. Special Training Facility
+            <select name="special_training"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G12. Remarks <input name="remarks" /></label>
+          <label>G13. CWSN Facility Received
+            <select name="cwsn_facility">
+              <option>NOT APPLICABLE</option><option>BRAIL BOOK</option><option>BRAIL KIT</option>
+              <option>LOW VISION KIT</option><option>HEARING AID</option><option>BRACES</option>
+              <option>CRUTCHES</option><option>WHEEL CHAIR</option><option>TRI-CYCLE</option>
+              <option>CALIPER</option><option>OTHERS</option>
+            </select>
+          </label>
+          <label>G14. Free Bicycle
+            <select name="free_bicycle"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G15. Free Shoe
+            <select name="free_shoe"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+          <label>G16. Free Exercise Book
+            <select name="free_exercise_book"><option value="">SELECT</option><option>YES</option><option>NO</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>H. Bank Details</legend>
+        <div class="grid">
+          <label>1. Bank Name <input name="bank_name" /></label>
+          <label>2. Branch Code <input name="branch_code" /></label>
+          <label>3. IFSC <input name="ifsc" /></label>
+          <label>4. Account Number <input name="account_number" /></label>
+        </div>
+      </fieldset>
+
+      <div class="sign-row">
+        <div><div class="sign-line">Approved by</div></div>
+        <div><div class="sign-line">Compiled by</div></div>
+        <div><div class="sign-line">Compiled on: ____/____/______</div></div>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+        <button type="reset" class="btn-reset" onclick="resetPhoto()">Clear Form</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photoPreview');
+    const photoText = document.getElementById('photoText');
+
+    photoInput.addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        photoPreview.src = e.target.result;
+        photoPreview.style.display = 'block';
+        photoText.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function resetPhoto() {
+      photoPreview.src = '';
+      photoPreview.style.display = 'none';
+      photoText.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
